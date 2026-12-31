@@ -6,7 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt, font_manager
-from matplotlib.colors import to_hex
+from matplotlib.colors import to_hex, to_rgb
 from matplotlib.collections import PathCollection
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -110,6 +110,11 @@ def palette(kind, rows):
     return meta
 
 
+def bar_edge(fill):
+    """保持柱体色相，将 RGB 通道值同步降低 18%。"""
+    return tuple(c * 0.82 for c in to_rgb(fill))
+
+
 def finish_single(fig, ax, kind, config):
     frame(
         ax,
@@ -122,10 +127,20 @@ def finish_single(fig, ax, kind, config):
         for j, bc in enumerate(bars):
             k = DEEP.index(to_hex(bc.patches[0].get_facecolor()).upper())
             for p in bc.patches:
-                p.set(facecolor=FILL[k], edgecolor=INK, linewidth=0.85, alpha=1)
+                p.set(
+                    facecolor=FILL[k],
+                    edgecolor=bar_edge(FILL[k]),
+                    linewidth=1.15,
+                    alpha=1,
+                )
             if kind == "bar":
                 for t in ax.texts[j * len(bc) : (j + 1) * len(bc)]:
-                    t.set(color=DEEP[k], weight="bold", fontsize=9)
+                    featured = k == 1
+                    t.set(
+                        color=DEEP[k] if featured else INK,
+                        weight="bold" if featured else "normal",
+                        fontsize=6.9,
+                    )
         if kind == "stacked":
             for t in ax.texts:
                 t.set(color=INK, weight="bold")
@@ -133,7 +148,18 @@ def finish_single(fig, ax, kind, config):
             handles=bars,
             loc="lower center",
             bbox_to_anchor=(0.5, 1.015),
-            ncol=min(4, len(bars)),
+            ncol=min(5, len(bars)),
+            **(
+                dict(
+                    fontsize=7.6,
+                    handlelength=1.15,
+                    columnspacing=0.9,
+                    handletextpad=0.35,
+                    borderpad=0.28,
+                )
+                if kind == "bar"
+                else {}
+            ),
         )
         ax.set_axisbelow(True)
     elif kind == "line":
@@ -202,5 +228,15 @@ def finish_single(fig, ax, kind, config):
             bottom=0.246 if config.get("uncertainty") else 0.19,
             top=0.84 if kind in ("bar", "stacked", "line") else 0.95,
         )
+    if kind == "bar":
+        ax.tick_params(labelsize=8.4)
+        ax.xaxis.label.set_size(9.8)
+        ax.yaxis.label.set_size(9.8)
+        fig.subplots_adjust(
+            left=0.115,
+            right=0.985,
+            top=0.862,
+            bottom=0.29 if config.get("gallery") else 0.25,
+        )
     if fig.texts:
-        fig.texts[-1].set(fontsize=8.6, color="#52606D")
+        fig.texts[-1].set(fontsize=7.6 if kind == "bar" else 8.6, color="#52606D")

@@ -48,6 +48,17 @@ class ReleaseTest(unittest.TestCase):
                 elif path.suffix == ".png":
                     self.assertTrue(path.read_bytes().startswith(b"\x89PNG"))
 
+        # Each series has four bars and one matching legend swatch.
+        svg = (out / "bar/bar.svg").read_text(encoding="utf8").lower()
+        for fill, edge in [
+            ("a6cbe8", "88a6be"),
+            ("a8dfc2", "8ab79f"),
+            ("f39c93", "c78079"),
+        ]:
+            self.assertEqual(
+                svg.count(f"fill: #{fill}; stroke: #{edge}; stroke-width: 1.15"), 5
+            )
+
     def test_diagram(self):
         out = self.render("diagram", "--spec", ROOT / "assets/branches.json")
         svg = ET.parse(out / "diagram/diagram.svg")

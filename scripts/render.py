@@ -21,6 +21,7 @@ from theme import (
     legend_style,
     palette,
     finish_single,
+    bar_edge,
 )
 from plots import PLOTS, FIELDS, require_colors, num, grid_values, unique
 import diagram
@@ -104,7 +105,8 @@ def extra(kind, fig, ax, rows, cfg):
                 values[:, j],
                 0.92 * w,
                 fc=FILL[DEEP.index(color)],
-                ec=INK,
+                ec=bar_edge(FILL[DEEP.index(color)]),
+                lw=1.15,
                 label=name,
             )
         ax.set_xticks(range(len(categories)), categories)
@@ -142,7 +144,8 @@ def extra(kind, fig, ax, rows, cfg):
                     col(key),
                     0.36,
                     fc=FILL[j],
-                    ec=INK,
+                    ec=bar_edge(FILL[j]),
+                    lw=1.15,
                     label=cfg.get(key, key.title()),
                 )
             )
@@ -178,6 +181,8 @@ def extra(kind, fig, ax, rows, cfg):
 
 def plot(kind, rows, cfg, synthetic):
     cn = cfg.get("gallery", False)
+    if kind == "bar":
+        cfg.setdefault("figsize", [5.1, 3.55 if cn else 3.2])
     fig, ax = plt.subplots(figsize=cfg.get("figsize", [7.4, 4.8]))
     fig.subplots_adjust(
         left=0.12, right=0.86 if kind == "dual" else 0.96, top=0.82, bottom=0.24

@@ -8,6 +8,7 @@ import warnings
 import numpy as np
 from scipy.stats import gaussian_kde
 from matplotlib.colors import LinearSegmentedColormap
+from theme import INK
 
 
 def unique(rows, key):
@@ -107,7 +108,7 @@ def bars(ax, rows, colors, kind, config=None):
     categories, series, vals, lookup = grid_values(rows, "category", "series", "value")
     require_colors(series, colors)
     x = np.arange(len(categories))
-    width = 0.78 / len(series)
+    width = 0.79 / len(series)
     if kind == "stacked":
         if (vals < 0).any() or not np.allclose(
             vals.sum(axis=1), 100, atol=0.05, rtol=0
@@ -124,14 +125,18 @@ def bars(ax, rows, colors, kind, config=None):
             container = ax.bar(
                 pos,
                 vals[:, j],
-                width * 0.92,
+                width * 0.94,
                 yerr=sd,
-                capsize=3,
                 color=color,
                 alpha=0.83,
                 edgecolor=color,
                 label=name,
-                error_kw={"elinewidth": 1, "ecolor": "#444444"},
+                error_kw={
+                    "elinewidth": 0.95,
+                    "capsize": 2.2,
+                    "capthick": 0.95,
+                    "ecolor": INK,
+                },
             )
             if config.get("show_values", False):
                 for rect, value, error in zip(container, vals[:, j], sd):
@@ -141,13 +146,14 @@ def bars(ax, rows, colors, kind, config=None):
                             rect.get_x() + rect.get_width() / 2,
                             value + error if value >= 0 else value - error,
                         ),
-                        xytext=(0, 3 if value >= 0 else -3),
+                        rotation=90,
+                        xytext=(0, 2 if value >= 0 else -2),
                         textcoords="offset points",
                         ha="center",
                         va="bottom" if value >= 0 else "top",
                         fontsize=8,
                     )
-            ax.margins(y=0.2)
+            ax.margins(y=0.30 if config.get("show_values") else 0.08)
         else:
             ax.bar(
                 x,
