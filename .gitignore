@@ -18,3 +18,4 @@ runs/
 *.csv
 !assets/*.csv
 !assets/gallery/*.csv
+!docs/gallery/*.png
