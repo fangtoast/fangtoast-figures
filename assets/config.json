@@ -1,0 +1,10 @@
+{
+  "xlabel": "Training step",
+  "ylabel": "Accuracy (%)",
+  "title": "",
+  "figsize": [
+    7.4,
+    4.8
+  ],
+  "uncertainty": "Mean ± sample SD across 5 seeds"
+}

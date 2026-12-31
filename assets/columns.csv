@@ -1,0 +1,13 @@
+category,series,value
+Case A,Baseline,11.8494
+Case A,Variant,14.5898
+Case A,Proposed,18.1321
+Case B,Baseline,18.0234
+Case B,Variant,20.2974
+Case B,Proposed,23.0255
+Case C,Baseline,13.7328
+Case C,Variant,17.6887
+Case C,Proposed,19.361
+Case D,Baseline,20.7529
+Case D,Variant,23.8266
+Case D,Proposed,27.0987

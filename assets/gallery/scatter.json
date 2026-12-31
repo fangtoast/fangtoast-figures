@@ -1,0 +1,10 @@
+{
+  "figsize": [
+    7.4,
+    4.8
+  ],
+  "title": "",
+  "xlabel": "观测值",
+  "ylabel": "预测值",
+  "uncertainty": "R² = 1 − SSE / SST；RMSE 与观测值单位相同；虚线：1:1"
+}

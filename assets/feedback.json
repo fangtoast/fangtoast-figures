@@ -1,0 +1,168 @@
+{
+  "size": [
+    1110,
+    313
+  ],
+  "panels": [
+    {
+      "id": "flow",
+      "title": "Iterative refinement",
+      "box": [
+        8,
+        8,
+        1094,
+        297
+      ],
+      "dash": false,
+      "color": "ink"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "x",
+      "label": "Input",
+      "role": "input",
+      "box": [
+        38,
+        86,
+        121,
+        68
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "enc",
+      "label": "Encoder",
+      "role": "input",
+      "box": [
+        213,
+        75,
+        148,
+        90
+      ],
+      "shape": "encoder"
+    },
+    {
+      "id": "add",
+      "label": "+",
+      "role": "operation",
+      "box": [
+        422,
+        95,
+        50,
+        50
+      ],
+      "shape": "circle"
+    },
+    {
+      "id": "step",
+      "label": "Update",
+      "role": "fusion",
+      "box": [
+        538,
+        86,
+        124,
+        68
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "dec",
+      "label": "Decoder",
+      "role": "local",
+      "box": [
+        722,
+        75,
+        139,
+        90
+      ],
+      "shape": "decoder"
+    },
+    {
+      "id": "y",
+      "label": "Output",
+      "role": "output",
+      "box": [
+        923,
+        86,
+        142,
+        68
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "guide",
+      "label": "Guidance",
+      "role": "auxiliary",
+      "box": [
+        534,
+        210,
+        149,
+        56
+      ],
+      "shape": "box"
+    }
+  ],
+  "edges": [
+    {
+      "from": "x.E",
+      "to": "enc.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "enc.E",
+      "to": "add.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "add.E",
+      "to": "step.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "step.E",
+      "to": "dec.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "dec.E",
+      "to": "y.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "dec.S",
+      "to": "guide.E",
+      "via": [
+        [
+          791.5,
+          238
+        ]
+      ],
+      "dash": true,
+      "color": "accent"
+    },
+    {
+      "from": "guide.W",
+      "to": "add.S",
+      "via": [
+        [
+          447,
+          238
+        ]
+      ],
+      "dash": true,
+      "color": "accent"
+    }
+  ],
+  "labels": []
+}

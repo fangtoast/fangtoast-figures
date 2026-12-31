@@ -1,0 +1,206 @@
+{
+  "size": [
+    1120,
+    335
+  ],
+  "panels": [
+    {
+      "id": "main",
+      "title": "(a) Parallel feature extraction",
+      "box": [
+        8,
+        8,
+        650,
+        316
+      ],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "id": "head",
+      "title": "(b) Fusion and prediction",
+      "box": [
+        683,
+        8,
+        428,
+        316
+      ],
+      "dash": true,
+      "color": "accent"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "data",
+      "label": "Input",
+      "role": "input",
+      "box": [
+        35,
+        138,
+        112,
+        66
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "global",
+      "label": "Global\nencoder",
+      "role": "input",
+      "box": [
+        205,
+        65,
+        152,
+        83
+      ],
+      "shape": "encoder"
+    },
+    {
+      "id": "local",
+      "label": "Local\nencoder",
+      "role": "local",
+      "box": [
+        205,
+        194,
+        152,
+        83
+      ],
+      "shape": "encoder"
+    },
+    {
+      "id": "context",
+      "label": "Context",
+      "role": "operation",
+      "box": [
+        407,
+        77,
+        164,
+        59
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "role": "operation",
+      "box": [
+        407,
+        206,
+        164,
+        59
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "fusion",
+      "label": "Fusion",
+      "role": "fusion",
+      "box": [
+        721,
+        138,
+        122,
+        66
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "output",
+      "label": "Prediction",
+      "role": "output",
+      "box": [
+        900,
+        138,
+        175,
+        66
+      ],
+      "shape": "box"
+    }
+  ],
+  "edges": [
+    {
+      "from": "data.E",
+      "to": "global.W",
+      "via": [
+        [
+          174,
+          171
+        ],
+        [
+          174,
+          106.5
+        ]
+      ],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "data.E",
+      "to": "local.W",
+      "via": [
+        [
+          174,
+          171
+        ],
+        [
+          174,
+          235.5
+        ]
+      ],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "global.E",
+      "to": "context.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "local.E",
+      "to": "detail.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "context.E",
+      "to": "fusion.W",
+      "via": [
+        [
+          613,
+          106.5
+        ],
+        [
+          613,
+          171
+        ]
+      ],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "detail.E",
+      "to": "fusion.W",
+      "via": [
+        [
+          613,
+          235.5
+        ],
+        [
+          613,
+          171
+        ]
+      ],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "fusion.E",
+      "to": "output.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    }
+  ],
+  "labels": []
+}

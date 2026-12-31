@@ -1,0 +1,48 @@
+{
+  "fill": [
+    "#A6CBE8",
+    "#F39C93",
+    "#A8DFC2",
+    "#D6C2E8",
+    "#FAD5A5",
+    "#D5DAE0"
+  ],
+  "line": [
+    "#3F6FA5",
+    "#D6453D",
+    "#237A57",
+    "#6D4C94",
+    "#C4711B",
+    "#11151A"
+  ],
+  "diagram": {
+    "input": [
+      "#CCE5F6",
+      "#27669A"
+    ],
+    "fusion": [
+      "#F8D1C9",
+      "#CF533E"
+    ],
+    "output": [
+      "#C9E9DC",
+      "#007E78"
+    ],
+    "local": [
+      "#E6DDF6",
+      "#7052AD"
+    ],
+    "operation": [
+      "#FFFFFF",
+      "#11151A"
+    ],
+    "auxiliary": [
+      "#FAD5A5",
+      "#C4711B"
+    ]
+  },
+  "ink": "#11151A",
+  "grid": "#DCE2EA",
+  "background": "#FFFFFF",
+  "accent": "#AB345E"
+}

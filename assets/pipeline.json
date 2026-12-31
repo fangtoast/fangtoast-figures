@@ -1,0 +1,113 @@
+{
+  "size": [
+    1040,
+    212
+  ],
+  "panels": [
+    {
+      "id": "process",
+      "title": "Data processing pipeline",
+      "box": [
+        8,
+        8,
+        1024,
+        196
+      ],
+      "dash": false,
+      "color": "ink"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "x",
+      "label": "Raw data",
+      "role": "input",
+      "box": [
+        36,
+        80,
+        145,
+        72
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "mask",
+      "label": "Preprocess",
+      "role": "operation",
+      "box": [
+        232,
+        80,
+        161,
+        72
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "fit",
+      "label": "Fit model",
+      "role": "local",
+      "box": [
+        444,
+        80,
+        151,
+        72
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "test",
+      "label": "Validate",
+      "role": "fusion",
+      "box": [
+        646,
+        80,
+        150,
+        72
+      ],
+      "shape": "box"
+    },
+    {
+      "id": "y",
+      "label": "Report",
+      "role": "output",
+      "box": [
+        847,
+        80,
+        151,
+        72
+      ],
+      "shape": "box"
+    }
+  ],
+  "edges": [
+    {
+      "from": "x.E",
+      "to": "mask.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "mask.E",
+      "to": "fit.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "fit.E",
+      "to": "test.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    },
+    {
+      "from": "test.E",
+      "to": "y.W",
+      "via": [],
+      "dash": false,
+      "color": "ink"
+    }
+  ],
+  "labels": []
+}

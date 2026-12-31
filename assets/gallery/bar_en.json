@@ -1,0 +1,12 @@
+{
+  "figsize": [
+    7.4,
+    4.8
+  ],
+  "title": "",
+  "xlabel": "Scenario",
+  "ylabel": "Metric (a.u.)",
+  "uncertainty": "Synthetic means ± SD (n = 8)",
+  "show_values": true,
+  "value_decimals": 2
+}

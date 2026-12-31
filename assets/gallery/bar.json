@@ -1,0 +1,11 @@
+{
+  "figsize": [
+    7.4,
+    4.8
+  ],
+  "title": "",
+  "xlabel": "场景",
+  "ylabel": "指标值",
+  "uncertainty": "柱高：均值；误差棒：样本标准差 SD（每组合成重复 n = 8）",
+  "show_values": true
+}

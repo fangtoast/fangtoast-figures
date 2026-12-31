@@ -1,0 +1,11 @@
+{
+  "figsize": [
+    7.4,
+    4.8
+  ],
+  "title": "",
+  "xlabel": "",
+  "ylabel": "",
+  "grid": false,
+  "uncertainty": "由同一组合成样本计算的 Pearson 相关；相关性不代表因果关系"
+}
